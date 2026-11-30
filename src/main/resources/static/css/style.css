@@ -1,0 +1,4 @@
+body { background: #f5f7fb; }
+.stat-card { background: white; border: 1px solid #e5eaf2; border-radius: 12px; padding: 18px; height: 100%; box-shadow: 0 2px 8px rgba(20,40,80,.04); }
+.stat-card small { color: #667085; }
+.stat-value { font-size: 1.7rem; font-weight: 700; margin-top: 8px; }

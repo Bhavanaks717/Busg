@@ -1,0 +1,855 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BusGo - Booking Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .sidebar {
+            min-height: 100vh;
+            background: #172554;
+            color: white;
+            padding: 25px 15px;
+        }
+
+        .sidebar button {
+            width: 100%;
+            margin-bottom: 12px;
+            text-align: left;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            background: transparent;
+        }
+
+        .sidebar button:hover {
+            background: #1e40af;
+        }
+
+        .main-content {
+            padding: 25px;
+        }
+
+        .stat-card {
+            border: none;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            background: white;
+            height: 100%;
+        }
+
+        .stat-card h3 {
+            color: #2563eb;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .content-card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .table th {
+            background: #eff6ff;
+            white-space: nowrap;
+        }
+
+        .table td {
+            vertical-align: middle;
+        }
+
+        .form-control,
+        .form-select {
+            padding: 10px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        #dashboardSection {
+            display: block;
+        }
+
+        .message-box {
+            display: none;
+        }
+
+        .filter-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        #bookingSort {
+            max-width: 100%;
+        }
+
+        .fare-display {
+            background: #ecfdf5 !important;
+            color: #047857;
+            font-weight: bold;
+        }
+
+        /* SEAT SELECTION */
+
+        .seat-container {
+            background: #f8fafc;
+            border: 1px solid #dbe3ed;
+            border-radius: 12px;
+            padding: 20px;
+            max-width: 480px;
+        }
+
+        .driver-area {
+            text-align: right;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed #cbd5e1;
+        }
+
+        .seat-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr 40px 1fr 1fr;
+            gap: 12px;
+            max-width: 400px;
+            margin: auto;
+        }
+
+        .seat {
+            height: 48px;
+            border-radius: 8px;
+            border: 1px solid #16a34a;
+            background: #dcfce7;
+            color: #166534;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .seat.available:hover {
+            background: #bbf7d0;
+        }
+
+        .seat.selected {
+            background: #2563eb;
+            color: white;
+            border-color: #1d4ed8;
+        }
+
+        .seat.booked {
+            background: #e5e7eb;
+            color: #6b7280;
+            border-color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .seat-legend {
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            border-radius: 4px;
+            vertical-align: middle;
+            margin-right: 5px;
+        }
+
+        .seat-legend.available {
+            background: #dcfce7;
+            border: 1px solid #16a34a;
+        }
+
+        .seat-legend.selected {
+            background: #2563eb;
+        }
+
+        .seat-legend.booked {
+            background: #e5e7eb;
+        }
+
+        .seat-gap {
+            width: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                min-height: auto;
+            }
+
+            .main-content {
+                padding: 15px;
+            }
+
+            .seat-layout {
+                gap: 8px;
+            }
+
+            .seat {
+                height: 42px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- SIDEBAR -->
+        <div class="col-md-2 sidebar">
+
+            <h3>🚌 BusGo</h3>
+
+            <button onclick="showSection('dashboardSection'); loadDashboard()">
+                📊 Dashboard
+            </button>
+
+            <button onclick="showSection('bookingFormSection'); showBookingForm()">
+                ➕ New Booking
+            </button>
+
+            <button onclick="showSection('allBookingsSection'); loadAllBookings()">
+                📋 All Bookings
+            </button>
+
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="col-md-10 main-content">
+
+            <!-- MESSAGE BOX -->
+            <div id="messageBox" class="alert message-box"></div>
+
+            <!-- DASHBOARD -->
+            <section id="dashboardSection" class="section">
+
+                <h2 class="mb-4">Dashboard</h2>
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <p>Total Bookings</p>
+                            <h3 id="totalBookings">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <p>Today's Bookings</p>
+                            <h3 id="todayBookings">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <p>Upcoming Journeys</p>
+                            <h3 id="upcomingJourneys">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <p>Total Fare</p>
+                            <h3 id="totalFare">₹0</h3>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RECENT BOOKINGS -->
+                <div class="content-card">
+
+                    <h4 class="mb-3">Recent Bookings</h4>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Passenger</th>
+                                <th>Bus Number</th>
+                                <th>Bus Type</th>
+                                <th>Route</th>
+                                <th>Travel Date</th>
+                                <th>Fare</th>
+                                <th>Actions</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="recentBookingsTable"></tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- CREATE / EDIT BOOKING -->
+            <section id="bookingFormSection" class="section">
+
+                <div class="content-card">
+
+                    <h4 id="bookingFormTitle" class="mb-4">
+                        New Bus Booking
+                    </h4>
+
+                    <form id="busBookingForm">
+
+                        <div class="row g-3">
+
+                            <!-- PASSENGER NAME -->
+                            <div class="col-md-6">
+                                <label class="form-label">Passenger Name</label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="passengerName"
+                                       required>
+                            </div>
+
+                            <!-- BUS NUMBER -->
+                            <div class="col-md-6">
+                                <label class="form-label">Bus Number</label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="busNumber"
+                                       placeholder="Enter bus number"
+                                       required>
+                            </div>
+
+                            <!-- BUS TYPE -->
+                            <div class="col-md-6">
+                                <label class="form-label">Bus Type</label>
+
+                                <select class="form-select"
+                                        id="busType"
+                                        required>
+
+                                    <option value="">Select Bus Type</option>
+
+                                    <option value="NON_SLEEPER">
+                                        Non-Sleeper
+                                    </option>
+
+                                    <option value="SLEEPER">
+                                        Sleeper
+                                    </option>
+
+                                </select>
+                            </div>
+
+                            <!-- SOURCE -->
+                            <div class="col-md-6">
+                                <label class="form-label">Source</label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="source"
+                                       required>
+                            </div>
+
+                            <!-- DESTINATION -->
+                            <div class="col-md-6">
+                                <label class="form-label">Destination</label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="destination"
+                                       required>
+                            </div>
+
+                            <!-- TRAVEL DATE -->
+                            <div class="col-md-6">
+                                <label class="form-label">Travel Date</label>
+                                <input type="date"
+                                       class="form-control"
+                                       id="travelDate"
+                                       required>
+                            </div>
+
+                            <!-- SEAT SELECTION -->
+                            <div class="col-md-12">
+
+                                <label class="form-label fw-bold">
+                                    Select Your Seat
+                                </label>
+
+                                <!-- Backend seat number field -->
+                                <input type="hidden"
+                                       id="seatNumber"
+                                       required>
+
+                                <!-- SEAT LEGEND -->
+                                <div class="d-flex gap-3 mb-3 flex-wrap">
+
+                                    <span>
+                                        <span class="seat-legend available"></span>
+                                        Available
+                                    </span>
+
+                                    <span>
+                                        <span class="seat-legend selected"></span>
+                                        Selected
+                                    </span>
+
+                                    <span>
+                                        <span class="seat-legend booked"></span>
+                                        Booked
+                                    </span>
+
+                                </div>
+
+                                <!-- SEAT MAP -->
+                                <div class="seat-container">
+
+                                    <div class="driver-area">
+                                        🚘 Driver
+                                    </div>
+
+                                    <div id="seatLayout"
+                                         class="seat-layout">
+
+                                        <p class="text-muted">
+                                            Enter bus number and travel date to load seats.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                                <p class="mt-3">
+                                    Selected Seat:
+                                    <strong id="selectedSeatDisplay">None</strong>
+                                </p>
+
+                            </div>
+
+                            <!-- FARE -->
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Ticket Fare (₹)
+                                </label>
+
+                                <input type="number"
+                                       class="form-control fare-display"
+                                       id="ticketFare"
+                                       readonly
+                                       required>
+
+                                <small class="text-muted">
+                                    Fare is automatically calculated based on bus type.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <!-- FORM BUTTONS -->
+                        <div class="mt-4">
+
+                            <button type="submit"
+                                    id="saveBookingBtn"
+                                    class="btn btn-primary">
+                                Save Booking
+                            </button>
+
+                            <button type="button"
+                                    class="btn btn-secondary"
+                                    onclick="hideBookingForm(); showSection('dashboardSection'); loadDashboard()">
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+            <!-- ALL BOOKINGS -->
+            <section id="allBookingsSection" class="section">
+
+                <div class="content-card">
+
+                    <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+
+                        <h3>All Bookings</h3>
+
+                        <button class="btn btn-primary"
+                                onclick="showSection('bookingFormSection'); showBookingForm()">
+                            + New Booking
+                        </button>
+
+                    </div>
+
+                    <!-- SEARCH -->
+                    <div class="row mb-3">
+
+                        <div class="col-md-8 mb-2">
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="bookingSearch"
+                                   placeholder="Search ID, passenger, bus, source, destination..."
+                                   oninput="searchBookings()">
+
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+
+                            <button class="btn btn-secondary"
+                                    onclick="clearBookingSearch()">
+                                Clear Search
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- FILTERS -->
+                    <div class="filter-card mb-3">
+
+                        <h5 class="mb-3">Filter Bookings</h5>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-3">
+
+                                <label class="form-label">Bus Type</label>
+
+                                <select id="filterBusType" class="form-select">
+
+                                    <option value="">All Bus Types</option>
+                                    <option value="NON_SLEEPER">Non-Sleeper</option>
+                                    <option value="SLEEPER">Sleeper</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-3">
+
+                                <label class="form-label">Travel Date</label>
+
+                                <input type="date"
+                                       id="filterTravelDate"
+                                       class="form-control">
+
+                            </div>
+
+                            <div class="col-md-3">
+
+                                <label class="form-label">Source</label>
+
+                                <input type="text"
+                                       id="filterSource"
+                                       class="form-control"
+                                       placeholder="Enter source">
+
+                            </div>
+
+                            <div class="col-md-3">
+
+                                <label class="form-label">Destination</label>
+
+                                <input type="text"
+                                       id="filterDestination"
+                                       class="form-control"
+                                       placeholder="Enter destination">
+
+                            </div>
+
+                        </div>
+
+                        <div class="mt-3">
+
+                            <button class="btn btn-primary"
+                                    onclick="applyFilters()">
+                                Apply Filters
+                            </button>
+
+                            <button class="btn btn-outline-secondary"
+                                    onclick="resetFilters()">
+                                Reset Filters
+                            </button>
+
+                        </div>
+
+                        <!-- SORT -->
+                        <div class="row g-3 align-items-end mt-2 mb-3">
+
+                            <div class="col-md-5">
+
+                                <label for="bookingSort"
+                                       class="form-label fw-semibold">
+                                    Sort Bookings
+                                </label>
+
+                                <select id="bookingSort"
+                                        class="form-select"
+                                        onchange="sortBookings()">
+
+                                    <option value="newest">Newest Booking First</option>
+                                    <option value="oldest">Oldest Booking First</option>
+                                    <option value="nameAsc">Passenger Name A–Z</option>
+                                    <option value="nameDesc">Passenger Name Z–A</option>
+                                    <option value="dateAsc">Travel Date Earliest</option>
+                                    <option value="dateDesc">Travel Date Latest</option>
+                                    <option value="fareAsc">Fare Low–High</option>
+                                    <option value="fareDesc">Fare High–Low</option>
+                                    <option value="busAsc">Bus Number A–Z</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <!-- EXPORT -->
+                        <div class="mt-3">
+
+                            <button class="btn btn-success"
+                                    onclick="exportAllBookingsCSV()">
+                                📥 Export All Bookings
+                            </button>
+
+                            <button class="btn btn-outline-success"
+                                    onclick="exportCurrentResultsCSV()">
+                                📥 Export Current Results
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <p id="searchResultCount" class="text-muted">
+                        0 bookings found
+                    </p>
+
+                    <!-- BOOKINGS TABLE -->
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered table-hover">
+
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Passenger</th>
+                                <th>Bus Number</th>
+                                <th>Bus Type</th>
+                                <th>Source</th>
+                                <th>Destination</th>
+                                <th>Travel Date</th>
+                                <th>Seat</th>
+                                <th>Fare</th>
+                                <th>Actions</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="allBookingsTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- EXISTING APP JS -->
+<script src="js/app.js"></script>
+
+<!-- FARE CALCULATION -->
+<script>
+    const busTypeSelect = document.getElementById("busType");
+    const fareInput = document.getElementById("ticketFare");
+
+    function updateFare() {
+
+        const selectedType = busTypeSelect.value;
+
+        if (selectedType === "NON_SLEEPER") {
+            fareInput.value = 750;
+        } else if (selectedType === "SLEEPER") {
+            fareInput.value = 1250;
+        } else {
+            fareInput.value = "";
+        }
+    }
+
+    busTypeSelect.addEventListener("change", updateFare);
+</script>
+
+<!-- SEAT SELECTION -->
+<script>
+    const seatLayout = document.getElementById("seatLayout");
+    const busNumberInput = document.getElementById("busNumber");
+    const travelDateInput = document.getElementById("travelDate");
+    const seatInput = document.getElementById("seatNumber");
+    const selectedSeatDisplay = document.getElementById("selectedSeatDisplay");
+
+    let selectedSeat = null;
+    let bookedSeats = [];
+
+    const TOTAL_SEATS = 40;
+
+    // Generate the 40-seat layout
+    function createSeatLayout() {
+
+        seatLayout.innerHTML = "";
+
+        for (let i = 1; i <= TOTAL_SEATS; i++) {
+
+            const seat = document.createElement("button");
+
+            seat.type = "button";
+            seat.className = "seat available";
+            seat.textContent = i;
+            seat.dataset.seat = i;
+
+            seatLayout.appendChild(seat);
+
+            // Aisle after every two seats
+            if (i % 2 === 0 && i % 4 !== 0) {
+
+                const gap = document.createElement("div");
+                gap.className = "seat-gap";
+
+                seatLayout.appendChild(gap);
+            }
+        }
+    }
+
+    // Fetch bookings and identify seats already booked
+    async function loadAvailableSeats() {
+
+        const busNumber = busNumberInput.value.trim();
+        const travelDate = travelDateInput.value;
+
+        selectedSeat = null;
+        seatInput.value = "";
+        selectedSeatDisplay.textContent = "None";
+
+        if (!busNumber || !travelDate) {
+
+            seatLayout.innerHTML =
+                '<p class="text-muted">Enter bus number and travel date to load seats.</p>';
+
+            return;
+        }
+
+        seatLayout.innerHTML =
+            '<p class="text-primary">Loading seats...</p>';
+
+        try {
+
+            const response = await fetch("/api/v1/bus-bookings");
+
+            if (!response.ok) {
+                throw new Error("Failed to load bookings");
+            }
+
+            const bookings = await response.json();
+
+            bookedSeats = bookings
+                .filter(booking =>
+                    booking.busNumber?.trim().toLowerCase() === busNumber.toLowerCase()
+                    && booking.travelDate === travelDate
+                )
+                .map(booking => Number(booking.seatNumber));
+
+            createSeatLayout();
+            updateSeatStatus();
+
+        } catch (error) {
+
+            seatLayout.innerHTML =
+                '<p class="text-danger">Unable to load seats. Please try again.</p>';
+
+            console.error("Seat loading error:", error);
+        }
+    }
+
+    // Display available and booked seats
+    function updateSeatStatus() {
+
+        const seats = document.querySelectorAll("#seatLayout .seat");
+
+        seats.forEach(seat => {
+
+            const seatNumber = Number(seat.dataset.seat);
+
+            seat.className = "seat";
+
+            if (bookedSeats.includes(seatNumber)) {
+
+                seat.classList.add("booked");
+                seat.disabled = true;
+                seat.title = "Already booked";
+
+            } else {
+
+                seat.classList.add("available");
+                seat.disabled = false;
+                seat.title = "Available";
+            }
+
+            if (selectedSeat === seatNumber) {
+
+                seat.className = "seat selected";
+                seat.disabled = false;
+            }
+        });
+    }
+
+    // Click a seat
+    seatLayout.addEventListener("click", function(event) {
+
+        const seat = event.target.closest(".seat");
+
+        if (!seat || seat.disabled || seat.classList.contains("booked")) {
+            return;
+        }
+
+        selectedSeat = Number(seat.dataset.seat);
+
+        seatInput.value = selectedSeat;
+        selectedSeatDisplay.textContent = selectedSeat;
+
+        updateSeatStatus();
+    });
+
+    // Load seat availability when bus/date changes
+    busNumberInput.addEventListener("change", loadAvailableSeats);
+    travelDateInput.addEventListener("change", loadAvailableSeats);
+
+    // Initial state
+    seatLayout.innerHTML =
+        '<p class="text-muted">Enter bus number and travel date to load seats.</p>';
+</script>
+
+</body>
+</html>
+```
