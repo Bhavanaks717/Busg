@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Bus Travel Booking Management System
 
 Starter project for a Java 21, Spring Boot, Maven, MySQL booking management mini-project.
@@ -27,3 +28,6 @@ Starter project for a Java 21, Spring Boot, Maven, MySQL booking management mini
 - `src/main/resources/static`: HTML, CSS, JavaScript frontend
 
 The UI and API features are starter placeholders and will be developed in the approved step-by-step plan.
+=======
+# Busg
+>>>>>>> c327a575cf460faa0862e25e2abd34b91ac95db0
