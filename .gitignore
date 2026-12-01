@@ -1,7 +1,6 @@
+data/
+*.mv.db
+*.trace.db
 target/
 .settings/
 .classpath
-.project
-*.log
-.env
-application-local.properties

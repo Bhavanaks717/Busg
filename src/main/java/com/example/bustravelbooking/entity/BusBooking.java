@@ -1,5 +1,7 @@
+
 package com.example.bustravelbooking.entity;
 
+import com.example.bustravelbooking.BookingStatus;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -14,21 +16,35 @@ public class BusBooking {
     private Integer bookingId;
 
     private String passengerName;
+
     private String busNumber;
+
     private String busType;
 
     private String source;
+
     private String destination;
 
     private LocalDate travelDate;
+
     private Integer seatNumber;
 
     private BigDecimal ticketFare;
+
     private LocalDateTime bookingCreatedAt;
+
+    // Booking status
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private BookingStatus status = BookingStatus.CONFIRMED;
 
     @PrePersist
     protected void onCreate() {
         bookingCreatedAt = LocalDateTime.now();
+
+        if (status == null) {
+            status = BookingStatus.CONFIRMED;
+        }
     }
 
     public BusBooking() {
@@ -112,5 +128,13 @@ public class BusBooking {
 
     public void setBookingCreatedAt(LocalDateTime bookingCreatedAt) {
         this.bookingCreatedAt = bookingCreatedAt;
+    }
+
+    public BookingStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(BookingStatus status) {
+        this.status = status;
     }
 }

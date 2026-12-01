@@ -1,0 +1,1154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BusGo API Guide</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #1e293b;
+        }
+
+        .navbar {
+            height: 70px;
+            background: #111827;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fbbf24;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            color: #fbbf24;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .description {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .base-path {
+            background: #fff1f2;
+            color: #be123c;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 18px;
+            overflow-x: auto;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        th {
+            background: #f8fafc;
+            text-align: left;
+            padding: 18px 16px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        td {
+            padding: 18px 16px;
+            border-top: 1px solid #edf0f5;
+            font-size: 14px;
+        }
+
+        tbody tr.endpoint-row {
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        tbody tr.endpoint-row:hover {
+            background: #f8fafc;
+        }
+
+        .method {
+            display: inline-block;
+            min-width: 65px;
+            text-align: center;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .GET {
+            background: #d1fae5;
+            color: #047857;
+        }
+
+        .POST {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .PUT {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .PATCH {
+            background: #ede9fe;
+            color: #7c3aed;
+        }
+
+        .DELETE {
+            background: #ffe4e6;
+            color: #e11d48;
+        }
+
+        .path {
+            font-family: monospace;
+            color: #475569;
+            word-break: break-word;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .details {
+            display: none;
+            background: #f8fafc;
+        }
+
+        .details.open {
+            display: table-row;
+        }
+
+        .details td {
+            padding: 25px;
+        }
+
+        .detail-content {
+            max-width: 1000px;
+        }
+
+        .detail-content h3 {
+            margin-top: 0;
+        }
+
+        pre {
+            background: #111827;
+            color: #e5e7eb;
+            padding: 18px;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-size: 13px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .copy-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 8px 13px;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+
+        .copy-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* API TESTER */
+
+        .tester {
+            margin-top: 20px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        .tester label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .tester input,
+        .tester textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .tester textarea {
+            min-height: 250px;
+            font-family: Consolas, monospace;
+            background: #0f172a;
+            color: #e2e8f0;
+            resize: vertical;
+        }
+
+        .tester button {
+            padding: 11px 17px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .fetch-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .send-btn {
+            background: #16a34a;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+        }
+
+        .clear-btn {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .response-box {
+            margin-top: 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .response-header {
+            background: #e2e8f0;
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-weight: bold;
+        }
+
+        .response-box pre {
+            margin: 0;
+            min-height: 80px;
+        }
+
+        .response-status {
+            color: #047857;
+        }
+
+        .error-status {
+            color: #dc2626;
+        }
+
+        .info-message {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        .preview-card {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            color: #065f46;
+        }
+
+        .preview-card h3 {
+            margin-top: 0;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 0 15px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .nav-links {
+                gap: 8px;
+            }
+
+            .nav-links a {
+                padding: 8px;
+                font-size: 13px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .tester {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">🚌 BusGo</div>
+
+    <div class="nav-links">
+        <a href="/index.html">Bookings</a>
+        <a href="/api-guide.html">API Guide</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <h1>BusGo API Documentation</h1>
+
+    <p class="description">
+        Base path:
+        <span class="base-path">/api/v1/bus-bookings</span>
+        <br>
+        Dates use <b>yyyy-MM-dd</b>.
+        Click any row to expand its endpoint details.
+    </p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Operation</th>
+                    <th>HTTP</th>
+                    <th>Path</th>
+                    <th>Input Payload / Query</th>
+                    <th>Output Body</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <!-- POST -->
+                <tr class="endpoint-row" onclick="toggleDetails('add')">
+                    <td><b>TicketAdd</b></td>
+                    <td><span class="method POST">POST</span></td>
+                    <td class="path">/api/v1/bus-bookings</td>
+                    <td>Body: BusBookingDTO</td>
+                    <td>BusBookingDTO</td>
+                    <td class="status">201</td>
+                </tr>
+
+                <tr class="details" id="add">
+                    <td colspan="6">
+                        <div class="detail-content">
+                            <h3>Create Booking</h3>
+                            <p>Creates a new bus booking.</p>
+
+                            <button class="copy-btn"
+                                onclick="copyText('/api/v1/bus-bookings', event)">
+                                Copy Endpoint
+                            </button>
+
+<pre>{
+  "passengerName": "Rahul",
+  "busNumber": "KA01AB1234",
+  "busType": "NON_SLEEPER",
+  "source": "Mangalore",
+  "destination": "Bangalore",
+  "travelDate": "2026-12-15",
+  "seatNumber": "12",
+  "ticketFare": 500
+}</pre>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- GET ALL -->
+                <tr class="endpoint-row" onclick="toggleDetails('display')">
+                    <td><b>TicketDisplay</b></td>
+                    <td><span class="method GET">GET</span></td>
+                    <td class="path">/api/v1/bus-bookings</td>
+                    <td>None</td>
+                    <td>List&lt;BusBookingDTO&gt;</td>
+                    <td class="status">200</td>
+                </tr>
+
+                <tr class="details" id="display">
+                    <td colspan="6">
+                        <div class="detail-content">
+                            <h3>Display All Bookings</h3>
+                            <p>Returns all bookings stored in the system.</p>
+
+                            <button class="copy-btn"
+                                onclick="copyText('/api/v1/bus-bookings', event)">
+                                Copy Endpoint
+                            </button>
+
+<pre>GET /api/v1/bus-bookings</pre>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- GET BY ID -->
+                <tr class="endpoint-row" onclick="toggleDetails('getid')">
+                    <td><b>TicketGetById</b></td>
+                    <td><span class="method GET">GET</span></td>
+                    <td class="path">/api/v1/bus-bookings/{id}</td>
+                    <td>Path: id</td>
+                    <td>BusBookingDTO</td>
+                    <td class="status">200</td>
+                </tr>
+
+                <tr class="details" id="getid">
+                    <td colspan="6">
+                        <div class="detail-content">
+                            <h3>Get Booking By ID</h3>
+                            <p>Returns one booking by its ID.</p>
+
+                            <div class="tester">
+                                <label for="getId">Booking ID</label>
+
+                                <input type="number" id="getId" min="1"
+                                    placeholder="Enter Booking ID">
+
+                                <button class="fetch-btn" onclick="fetchBookingById()">
+                                    Fetch Booking
+                                </button>
+
+                                <div class="response-box">
+                                    <div class="response-header">
+                                        <span>GET Response</span>
+                                        <span id="getStatus">Not sent</span>
+                                    </div>
+                                    <pre id="getResponse">Response will appear here.</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- PUT -->
+                <tr class="endpoint-row" onclick="toggleDetails('update')">
+                    <td><b>TicketUpdate</b></td>
+                    <td><span class="method PUT">PUT</span></td>
+                    <td class="path">/api/v1/bus-bookings/{id}</td>
+                    <td>Path: id, Body: DTO</td>
+                    <td>BusBookingDTO</td>
+                    <td class="status">200</td>
+                </tr>
+
+                <tr class="details" id="update">
+                    <td colspan="6">
+                        <div class="detail-content">
+                            <h3>Update Booking</h3>
+                            <p>
+                                Enter an ID, fetch the existing booking,
+                                edit the JSON and send your PUT request.
+                            </p>
+
+                            <div class="tester">
+                                <label for="putId">Booking ID</label>
+
+                                <input type="number" id="putId" min="1"
+                                    placeholder="Enter Booking ID">
+
+                                <button class="fetch-btn" onclick="fetchBookingForPut()">
+                                    Fetch Booking
+                                </button>
+
+                                <p id="putFetchMessage" class="info-message">
+                                    Enter an ID to load a booking.
+                                </p>
+
+                                <label for="putBody">Request Body (JSON)</label>
+
+                                <textarea id="putBody" spellcheck="false">{
+  "passengerName": "",
+  "busNumber": "",
+  "busType": "",
+  "source": "",
+  "destination": "",
+  "travelDate": "",
+  "seatNumber": "",
+  "ticketFare": 0
+}</textarea>
+
+                                <button class="send-btn" onclick="sendPutRequest()">
+                                    Send PUT Request
+                                </button>
+
+                                <button class="clear-btn" onclick="clearPutTester()">
+                                    Clear
+                                </button>
+
+                                <div class="response-box">
+                                    <div class="response-header">
+                                        <span>PUT Response</span>
+                                        <span id="putStatus">Not sent</span>
+                                    </div>
+                                    <pre id="putResponse">Response will appear here.</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- PATCH CANCEL -->
+                <tr class="endpoint-row" onclick="toggleDetails('cancel')">
+                    <td><b>TicketCancel</b></td>
+                    <td><span class="method PATCH">PATCH</span></td>
+                    <td class="path">/api/v1/bus-bookings/{id}/cancel</td>
+                    <td>Path: id</td>
+                    <td>BusBookingDTO</td>
+                    <td class="status">200</td>
+                </tr>
+
+                <tr class="details" id="cancel">
+                    <td colspan="6">
+                        <div class="detail-content">
+                            <h3>Cancel Booking</h3>
+                            <p>
+                                Changes the booking status to CANCELLED.
+                                The record remains saved.
+                            </p>
+
+                            <div class="tester">
+                                <label for="cancelId">Booking ID</label>
+
+                                <input type="number" id="cancelId" min="1"
+                                    placeholder="Enter Booking ID">
+
+                                <button class="delete-btn" onclick="sendCancelRequest()">
+                                    Cancel Booking
+                                </button>
+
+                                <div class="response-box">
+                                    <div class="response-header">
+                                        <span>PATCH Response</span>
+                                        <span id="cancelStatus">Not sent</span>
+                                    </div>
+                                    <pre id="cancelResponse">Response will appear here.</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- DELETE -->
+                <tr class="endpoint-row" onclick="toggleDetails('delete')">
+                    <td><b>TicketDelete</b></td>
+                    <td><span class="method DELETE">DELETE</span></td>
+                    <td class="path">/api/v1/bus-bookings/{id}</td>
+                    <td>Path: Multiple IDs</td>
+                    <td>Delete Results</td>
+                    <td class="status">204</td>
+                </tr>
+
+                <tr class="details" id="delete">
+                    <td colspan="6">
+                        <div class="detail-content">
+                            <h3>Delete Multiple Bookings</h3>
+                            <p>
+                                Enter multiple IDs separated by commas.
+                                Fetch the records first to verify them before deleting.
+                            </p>
+
+                            <div class="tester">
+
+                                <label for="deleteIds">Booking IDs</label>
+
+                                <input
+                                    type="text"
+                                    id="deleteIds"
+                                    placeholder="Example: 3, 7, 15, 20">
+
+                                <button class="fetch-btn"
+                                    onclick="fetchBookingsForDelete()">
+                                    Fetch Bookings
+                                </button>
+
+                                <div id="deletePreview" class="info-message">
+                                    Enter booking IDs to preview.
+                                </div>
+
+                                <button class="delete-btn"
+                                    onclick="sendBulkDeleteRequest()">
+                                    Delete Selected IDs
+                                </button>
+
+                                <button class="clear-btn"
+                                    onclick="clearDeleteTester()">
+                                    Clear
+                                </button>
+
+                                <div class="response-box">
+                                    <div class="response-header">
+                                        <span>DELETE Results</span>
+                                        <span id="deleteStatus">Not sent</span>
+                                    </div>
+
+                                    <pre id="deleteResponse">Results will appear here.</pre>
+                                </div>
+
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- STATS -->
+                <tr class="endpoint-row" onclick="toggleDetails('stats')">
+                    <td><b>Rep: Stats</b></td>
+                    <td><span class="method GET">GET</span></td>
+                    <td class="path">/api/v1/bus-bookings/stats</td>
+                    <td>None</td>
+                    <td>Statistics JSON</td>
+                    <td class="status">200</td>
+                </tr>
+
+                <tr class="details" id="stats">
+                    <td colspan="6">
+                        <div class="detail-content">
+                            <h3>Booking Statistics</h3>
+                            <p>Returns booking totals and status statistics.</p>
+
+                            <button class="fetch-btn" onclick="fetchStats()">
+                                Send GET Request
+                            </button>
+
+                            <div class="response-box">
+                                <div class="response-header">
+                                    <span>Stats Response</span>
+                                    <span id="statsStatus">Not sent</span>
+                                </div>
+                                    <pre id="statsResponse">Response will appear here.</pre>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<div class="footer">
+    BusGo API Documentation
+</div>
+
+<script>
+    const BASE_API = "/api/v1/bus-bookings";
+
+    // Expand / collapse rows
+    function toggleDetails(id) {
+        const row = document.getElementById(id);
+        if (row) {
+            row.classList.toggle("open");
+        }
+    }
+
+    // Copy endpoint
+    function copyText(text, event) {
+        if (event) event.stopPropagation();
+
+        navigator.clipboard.writeText(
+            window.location.origin + text
+        ).then(() => {
+            alert("Endpoint copied successfully!");
+        }).catch(() => {
+            alert("Unable to copy endpoint.");
+        });
+    }
+
+    // Safe HTML escaping
+    function escapeDeleteHTML(value) {
+        return String(value ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    // Response reader
+    async function readResponse(response) {
+        const text = await response.text();
+
+        if (!text) return null;
+
+        try {
+            return JSON.parse(text);
+        } catch {
+            return text;
+        }
+    }
+
+    // GET BOOKING BY ID
+    async function fetchBookingById() {
+        const id = document.getElementById("getId").value.trim();
+        const status = document.getElementById("getStatus");
+        const output = document.getElementById("getResponse");
+
+        if (!id || Number(id) <= 0) {
+            output.textContent = "Enter a valid Booking ID.";
+            return;
+        }
+
+        try {
+            const response = await fetch(`${BASE_API}/${id}`);
+            const data = await readResponse(response);
+
+            status.textContent = `${response.status} ${response.statusText}`;
+            status.className = response.ok ? "response-status" : "error-status";
+
+            output.textContent = JSON.stringify(data, null, 2);
+        } catch (error) {
+            status.textContent = "Request failed";
+            status.className = "error-status";
+            output.textContent = error.message;
+        }
+    }
+
+    // GET BOOKING FOR PUT
+    async function fetchBookingForPut() {
+        const id = document.getElementById("putId").value.trim();
+        const message = document.getElementById("putFetchMessage");
+        const responseBox = document.getElementById("putResponse");
+        const statusBox = document.getElementById("putStatus");
+
+        if (!id || Number(id) <= 0) {
+            message.textContent = "Enter a valid Booking ID.";
+            message.style.color = "#dc2626";
+            return;
+        }
+
+        message.textContent = "Fetching booking...";
+        message.style.color = "#64748b";
+
+        try {
+            const response = await fetch(`${BASE_API}/${id}`);
+            const data = await readResponse(response);
+
+            statusBox.textContent = `${response.status} ${response.statusText}`;
+            statusBox.className = response.ok ? "response-status" : "error-status";
+
+            responseBox.textContent = JSON.stringify(data, null, 2);
+
+            if (!response.ok) {
+                message.textContent = `Booking ID ${id} not found.`;
+                message.style.color = "#dc2626";
+                return;
+            }
+
+            const editableBooking = {
+                passengerName: data.passengerName ?? "",
+                busNumber: data.busNumber ?? "",
+                busType: data.busType ?? "",
+                source: data.source ?? "",
+                destination: data.destination ?? "",
+                travelDate: data.travelDate ?? "",
+                seatNumber: data.seatNumber ?? "",
+                ticketFare: data.ticketFare ?? 0
+            };
+
+            document.getElementById("putBody").value =
+                JSON.stringify(editableBooking, null, 2);
+
+            message.textContent = `Booking ${id} loaded. Edit JSON and send PUT.`;
+            message.style.color = "#047857";
+
+        } catch (error) {
+            message.textContent = "Failed to fetch booking.";
+            message.style.color = "#dc2626";
+            statusBox.textContent = "Request failed";
+            statusBox.className = "error-status";
+            responseBox.textContent = error.message;
+        }
+    }
+
+    // SEND PUT
+    async function sendPutRequest() {
+        const id = document.getElementById("putId").value.trim();
+        const status = document.getElementById("putStatus");
+        const output = document.getElementById("putResponse");
+        const message = document.getElementById("putFetchMessage");
+
+        if (!id || Number(id) <= 0) {
+            message.textContent = "Enter Booking ID first.";
+            message.style.color = "#dc2626";
+            return;
+        }
+
+        let body;
+
+        try {
+            body = JSON.parse(document.getElementById("putBody").value);
+        } catch {
+            message.textContent = "Invalid JSON request body.";
+            message.style.color = "#dc2626";
+            return;
+        }
+
+        status.textContent = "Sending...";
+        output.textContent = "Waiting for response...";
+
+        try {
+            const start = performance.now();
+
+            const response = await fetch(`${BASE_API}/${id}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(body)
+            });
+
+            const data = await readResponse(response);
+            const elapsed = Math.round(performance.now() - start);
+
+            status.textContent =
+                `${response.status} ${response.statusText} | ${elapsed} ms`;
+
+            status.className = response.ok
+                ? "response-status"
+                : "error-status";
+
+            output.textContent = JSON.stringify(data, null, 2);
+
+            message.textContent = response.ok
+                ? `Booking ${id} updated successfully.`
+                : `Update failed for booking ${id}.`;
+
+            message.style.color = response.ok ? "#047857" : "#dc2626";
+
+        } catch (error) {
+            status.textContent = "Request failed";
+            status.className = "error-status";
+            output.textContent = error.message;
+            message.textContent = "Cannot connect to BusGo.";
+            message.style.color = "#dc2626";
+        }
+    }
+
+    function clearPutTester() {
+        document.getElementById("putId").value = "";
+
+        document.getElementById("putBody").value = JSON.stringify({
+            passengerName: "",
+            busNumber: "",
+            busType: "",
+            source: "",
+            destination: "",
+            travelDate: "",
+            seatNumber: "",
+            ticketFare: 0
+        }, null, 2);
+
+        document.getElementById("putFetchMessage").textContent =
+            "Enter an ID to load a booking.";
+
+        document.getElementById("putFetchMessage").style.color = "#64748b";
+        document.getElementById("putStatus").textContent = "Not sent";
+        document.getElementById("putResponse").textContent = "Response will appear here.";
+    }
+
+    // PATCH CANCEL
+    async function sendCancelRequest() {
+        const id = document.getElementById("cancelId").value.trim();
+        const status = document.getElementById("cancelStatus");
+        const output = document.getElementById("cancelResponse");
+
+        if (!id || Number(id) <= 0) {
+            output.textContent = "Enter a valid Booking ID.";
+            return;
+        }
+
+        if (!confirm(`Cancel booking ${id}?`)) return;
+
+        try {
+            const response = await fetch(`${BASE_API}/${id}/cancel`, {
+                method: "PATCH"
+            });
+
+            const data = await readResponse(response);
+
+            status.textContent = `${response.status} ${response.statusText}`;
+            status.className = response.ok ? "response-status" : "error-status";
+            output.textContent = JSON.stringify(data, null, 2);
+
+        } catch (error) {
+            status.textContent = "Request failed";
+            status.className = "error-status";
+            output.textContent = error.message;
+        }
+    }
+
+    // GET MULTIPLE BOOKINGS FOR DELETE PREVIEW
+    function getDeleteIds() {
+        const raw = document.getElementById("deleteIds").value;
+
+        const ids = raw.split(",")
+            .map(id => id.trim())
+            .filter(id => id !== "");
+
+        if (ids.length === 0) {
+            throw new Error("Enter at least one Booking ID.");
+        }
+
+        if (!ids.every(id => /^\d+$/.test(id) && Number(id) > 0)) {
+            throw new Error("Enter valid positive IDs separated by commas.");
+        }
+
+        return [...new Set(ids)];
+    }
+
+    // FETCH BOOKINGS TO PREVIEW
+    async function fetchBookingsForDelete() {
+        const preview = document.getElementById("deletePreview");
+        const status = document.getElementById("deleteStatus");
+        const output = document.getElementById("deleteResponse");
+
+        let ids;
+
+        try {
+            ids = getDeleteIds();
+        } catch (error) {
+            preview.textContent = error.message;
+            preview.style.color = "#dc2626";
+            return;
+        }
+
+        preview.textContent = "Fetching bookings...";
+        status.textContent = "Loading...";
+
+        try {
+            const results = await Promise.all(
+                ids.map(async id => {
+                    const response = await fetch(`${BASE_API}/${id}`);
+                    const data = await readResponse(response);
+
+                    return {
+                        id,
+                        success: response.ok,
+                        status: response.status,
+                        data
+                    };
+                })
+            );
+
+            const found = results.filter(item => item.success);
+            const missing = results.filter(item => !item.success);
+
+            status.textContent =
+                `${found.length} Found | ${missing.length} Not Found`;
+
+            preview.innerHTML = "";
+
+            found.forEach(item => {
+                const booking = item.data;
+                const card = document.createElement("div");
+                card.className = "preview-card";
+
+                card.innerHTML = `
+                    <h3>Booking ID: ${escapeDeleteHTML(item.id)}</h3>
+                    <p><b>Passenger:</b> ${escapeDeleteHTML(booking.passengerName)}</p>
+                    <p><b>Bus:</b> ${escapeDeleteHTML(booking.busNumber)}</p>
+                    <p><b>Route:</b> ${escapeDeleteHTML(booking.source)} → ${escapeDeleteHTML(booking.destination)}</p>
+                    <p><b>Date:</b> ${escapeDeleteHTML(booking.travelDate)}</p>
+                    <p><b>Seat:</b> ${escapeDeleteHTML(booking.seatNumber)}</p>
+                    <p><b>Fare:</b> ₹${escapeDeleteHTML(booking.ticketFare)}</p>
+                `;
+
+                preview.appendChild(card);
+            });
+
+            missing.forEach(item => {
+                const error = document.createElement("p");
+                error.style.color = "#dc2626";
+                error.textContent = `Booking ID ${item.id}: Not found`;
+                preview.appendChild(error);
+            });
+
+            output.textContent = JSON.stringify(results, null, 2);
+
+        } catch (error) {
+            status.textContent = "Fetch Failed";
+            preview.textContent = error.message;
+            preview.style.color = "#dc2626";
+            output.textContent = error.message;
+        }
+    }
+
+    // DELETE MULTIPLE IDs
+    async function sendBulkDeleteRequest() {
+        const preview = document.getElementById("deletePreview");
+        const status = document.getElementById("deleteStatus");
+        const output = document.getElementById("deleteResponse");
+
+        let ids;
+
+        try {
+            ids = getDeleteIds();
+        } catch (error) {
+            preview.textContent = error.message;
+            preview.style.color = "#dc2626";
+            return;
+        }
+
+        if (!confirm(
+            `Permanently delete ${ids.length} booking(s)?\nIDs: ${ids.join(", ")}`
+        )) {
+            return;
+        }
+
+        status.textContent = "Deleting...";
+        output.textContent = "Processing...";
+
+        const results = [];
+
+        for (const id of ids) {
+            try {
+                const response = await fetch(`${BASE_API}/${id}`, {
+                    method: "DELETE"
+                });
+
+                const data = await readResponse(response);
+
+                results.push({
+                    id,
+                    success: response.ok,
+                    status: response.status,
+                    response: data ?? "No response body"
+                });
+
+            } catch (error) {
+                results.push({
+                    id,
+                    success: false,
+                    status: "ERROR",
+                    error: error.message
+                });
+            }
+        }
+
+        const deleted = results.filter(item => item.success);
+        const failed = results.filter(item => !item.success);
+
+        status.textContent =
+            `${deleted.length} Deleted | ${failed.length} Failed`;
+
+        status.className = failed.length === 0
+            ? "response-status"
+            : "error-status";
+
+        output.textContent = JSON.stringify(results, null, 2);
+
+        preview.textContent =
+            `Finished: ${deleted.length} deleted, ${failed.length} failed.`;
+
+        preview.style.color = failed.length === 0
+            ? "#047857"
+            : "#dc2626";
+    }
+
+    // CLEAR DELETE TESTER
+    function clearDeleteTester() {
+        document.getElementById("deleteIds").value = "";
+
+        document.getElementById("deletePreview").textContent =
+            "Enter booking IDs to preview.";
+
+        document.getElementById("deleteStatus").textContent = "Not sent";
+        document.getElementById("deleteResponse").textContent = "Results will appear here.";
+    }
+
+    // GET STATS
+    async function fetchStats() {
+        const status = document.getElementById("statsStatus");
+        const output = document.getElementById("statsResponse");
+
+        status.textContent = "Loading...";
+
+        try {
+            const response = await fetch(`${BASE_API}/stats`);
+            const data = await readResponse(response);
+
+            status.textContent = `${response.status} ${response.statusText}`;
+            status.className = response.ok ? "response-status" : "error-status";
+            output.textContent = JSON.stringify(data, null, 2);
+
+        } catch (error) {
+            status.textContent = "Request failed";
+            status.className = "error-status";
+            output.textContent = error.message;
+        }
+    }
+</script>
+
+</body>
+</html>

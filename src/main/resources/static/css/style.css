@@ -1,4 +1,689 @@
-body { background: #f5f7fb; }
-.stat-card { background: white; border: 1px solid #e5eaf2; border-radius: 12px; padding: 18px; height: 100%; box-shadow: 0 2px 8px rgba(20,40,80,.04); }
-.stat-card small { color: #667085; }
-.stat-value { font-size: 1.7rem; font-weight: 700; margin-top: 8px; }
+
+/* =========================================================
+   BUSGO - COMPLETE UI REDESIGN
+   UI ONLY - DOES NOT CHANGE API OR JAVASCRIPT
+========================================================= */
+
+:root {
+    --busgo-primary: #2563eb;
+    --busgo-primary-dark: #1d4ed8;
+    --busgo-bg: #f4f7fc;
+    --busgo-card: #ffffff;
+    --busgo-text: #172b4d;
+    --busgo-muted: #64748b;
+    --busgo-border: #e2e8f0;
+    --busgo-radius: 16px;
+}
+
+body {
+    background: var(--busgo-bg) !important;
+    color: var(--busgo-text) !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+}
+
+/* Main sections */
+
+.section {
+    padding: 24px !important;
+    border-radius: 18px;
+    background: transparent !important;
+}
+
+.section h1 {
+    font-size: 30px !important;
+    font-weight: 750 !important;
+    color: #172b4d !important;
+    margin-bottom: 8px !important;
+}
+
+.section h2 {
+    font-size: 23px !important;
+    color: #172b4d !important;
+    font-weight: 700 !important;
+}
+
+/* =========================================================
+   NEW BOOKING
+========================================================= */
+
+#bookingFormSection {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#busBookingForm {
+    background: white;
+    border: 1px solid var(--busgo-border);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(20, 40, 80, 0.04);
+}
+
+#busBookingForm .form-grid,
+#bookingFormSection .form-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 22px !important;
+}
+
+#bookingFormSection .form-group {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 9px !important;
+    margin-bottom: 0 !important;
+}
+
+#bookingFormSection label {
+    color: #334e68 !important;
+    font-size: 14px !important;
+    font-weight: 650 !important;
+}
+
+#bookingFormSection input,
+#bookingFormSection select {
+    width: 100% !important;
+    height: 53px !important;
+    border: 1px solid #d8e1ed !important;
+    border-radius: 11px !important;
+    padding: 0 16px !important;
+    background: #fff !important;
+    color: #334e68 !important;
+    font-size: 15px !important;
+    outline: none !important;
+    transition: border 0.2s, box-shadow 0.2s !important;
+}
+
+#bookingFormSection input:focus,
+#bookingFormSection select:focus {
+    border-color: #60a5fa !important;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.09) !important;
+}
+
+/* Seat number and fare */
+
+#bookingFormSection input[readonly] {
+    background: #f8fafc !important;
+    font-weight: 600 !important;
+}
+
+/* Seat selector */
+
+#bookingFormSection .seat-card,
+#bookingFormSection #seatLayout {
+    background: #fff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 17px !important;
+    padding: 23px !important;
+    margin-top: 22px !important;
+}
+
+#bookingFormSection #seatLayout {
+    overflow-x: auto !important;
+}
+
+#bookingFormSection .seat {
+    border-radius: 8px !important;
+    transition: transform 0.15s, box-shadow 0.15s !important;
+}
+
+#bookingFormSection .seat.available:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15) !important;
+}
+
+/* Booking buttons */
+
+#bookingFormSection button,
+#bookingFormSection .btn {
+    border-radius: 10px !important;
+    padding: 12px 20px !important;
+    font-weight: 650 !important;
+    cursor: pointer !important;
+    transition: 0.2s !important;
+}
+
+#bookingFormSection #saveBookingBtn,
+#bookingFormSection .btn-primary {
+    background: var(--busgo-primary) !important;
+    color: white !important;
+    border: none !important;
+}
+
+#bookingFormSection #saveBookingBtn:hover,
+#bookingFormSection .btn-primary:hover {
+    background: var(--busgo-primary-dark) !important;
+    transform: translateY(-1px) !important;
+}
+
+#bookingFormSection .btn-secondary {
+    background: #f1f5f9 !important;
+    color: #475569 !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+/* =========================================================
+   ALL BOOKINGS
+========================================================= */
+
+#allBookingsSection {
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+/* Search */
+
+#allBookingsSection #bookingSearch {
+    width: 100% !important;
+    min-height: 48px !important;
+    border: 1px solid #dce4ef !important;
+    border-radius: 11px !important;
+    background: white !important;
+    padding: 0 15px !important;
+    margin-bottom: 15px !important;
+}
+
+#allBookingsSection input,
+#allBookingsSection select {
+    min-height: 45px;
+    border: 1px solid #dce4ef !important;
+    border-radius: 10px !important;
+    background-color: white !important;
+    padding: 10px 13px !important;
+    color: #334e68 !important;
+    font-size: 14px !important;
+    outline: none !important;
+}
+
+#allBookingsSection input:focus,
+#allBookingsSection select:focus {
+    border-color: #60a5fa !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08) !important;
+}
+
+/* Filters */
+
+#allBookingsSection .filter-group,
+#allBookingsSection .form-group {
+    margin-bottom: 14px !important;
+}
+
+#allBookingsSection label {
+    display: block;
+    margin-bottom: 7px !important;
+    color: #334e68 !important;
+    font-size: 13px !important;
+    font-weight: 650 !important;
+}
+
+/* Filter buttons */
+
+#allBookingsSection button {
+    border-radius: 9px !important;
+    padding: 10px 15px !important;
+    font-size: 13px !important;
+    font-weight: 650 !important;
+    cursor: pointer !important;
+    transition: 0.2s !important;
+}
+
+#allBookingsSection button:hover {
+    transform: translateY(-1px);
+}
+
+/* Table container */
+
+#allBookingsSection .table-container {
+    background: white !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 15px !important;
+    box-shadow: 0 6px 22px rgba(20, 40, 80, 0.04) !important;
+    overflow: auto !important;
+    margin-top: 18px !important;
+}
+
+#allBookingsSection table {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    min-width: 1000px !important;
+}
+
+#allBookingsSection thead th {
+    background: #f8fafc !important;
+    color: #64748b !important;
+    font-size: 12px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    padding: 16px 14px !important;
+    font-weight: 700 !important;
+    border-bottom: 1px solid #e8edf4 !important;
+    white-space: nowrap;
+}
+
+#allBookingsSection tbody td {
+    padding: 15px 14px !important;
+    font-size: 13px !important;
+    border-bottom: 1px solid #edf1f6 !important;
+    color: #475569 !important;
+}
+
+#allBookingsSection tbody tr:hover {
+    background: #f8fbff !important;
+}
+
+/* Empty table */
+
+#allBookingsSection .empty-table,
+#allBookingsSection td[colspan] {
+    padding: 30px !important;
+    text-align: center !important;
+    color: #94a3b8 !important;
+}
+
+/* =========================================================
+   SHARED BUTTONS
+========================================================= */
+
+button {
+    font-family: inherit !important;
+}
+
+.btn-primary {
+    background: #2563eb !important;
+    color: white !important;
+    border: none !important;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8 !important;
+}
+
+.btn-secondary {
+    background: #f1f5f9 !important;
+    color: #475569 !important;
+    border: 1px solid #dbe3ed !important;
+}
+
+.btn-danger {
+    background: #ef4444 !important;
+    color: white !important;
+    border: none !important;
+}
+
+.btn-success {
+    background: #16a34a !important;
+    color: white !important;
+    border: none !important;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+    #bookingFormSection .form-grid,
+    #busBookingForm .form-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    #bookingFormSection,
+    #allBookingsSection {
+        padding: 15px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .section {
+        padding: 12px !important;
+    }
+
+    .section h1 {
+        font-size: 24px !important;
+    }
+
+    #busBookingForm {
+        padding: 18px !important;
+    }
+
+    #bookingFormSection .seat-card,
+    #bookingFormSection #seatLayout {
+        padding: 14px !important;
+    }
+}
+
+/* =========================================
+   BUSGO UI IMPROVEMENTS
+   Bigger fonts, better contrast and spacing
+========================================= */
+
+body {
+    font-size: 17px;
+    background: #f1f5fb;
+    color: #1e293b;
+}
+
+/* Headings */
+h1 {
+    font-size: 36px !important;
+    font-weight: 800;
+}
+
+h2 {
+    font-size: 29px !important;
+    font-weight: 750;
+}
+
+h3 {
+    font-size: 24px !important;
+    font-weight: 700;
+}
+
+/* Page headings */
+.page-header h1 {
+    font-size: 38px !important;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    font-size: 18px;
+    color: #64748b;
+}
+
+/* Card design */
+.card {
+    border: 1px solid #d8e2ee;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.card-header {
+    font-size: 20px;
+    font-weight: 700;
+    padding: 20px 24px;
+    background: #e8efff;
+    color: #193b70;
+}
+
+.card-body {
+    padding: 24px;
+}
+
+/* Dashboard cards */
+.stat-card {
+    padding: 25px;
+    min-height: 165px;
+    background: linear-gradient(135deg, #ffffff, #f4f8ff);
+    border-left: 6px solid #3b82f6;
+    border-radius: 16px;
+}
+
+.stat-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.stat-value {
+    font-size: 38px !important;
+    font-weight: 800;
+    color: #1d4ed8;
+    margin-top: 12px;
+}
+
+/* Labels */
+.form-label {
+    font-size: 17px;
+    font-weight: 700;
+    color: #263b59;
+}
+
+/* Input fields */
+.form-control,
+.form-select {
+    min-height: 54px;
+    font-size: 17px !important;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 16px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+/* Buttons */
+.btn {
+    font-size: 16px !important;
+    font-weight: 700;
+    padding: 12px 19px;
+    border-radius: 10px;
+}
+
+.btn-primary {
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+/* Booking table */
+.table {
+    font-size: 16px;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    font-size: 15px;
+    font-weight: 800;
+    color: #23416c;
+    background: #e9f0fc;
+    padding: 19px 15px;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 19px 15px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.table tbody tr:hover {
+    background: #f0f7ff;
+}
+
+/* ID column */
+.table tbody td:first-child {
+    font-size: 17px;
+    font-weight: 800;
+    color: #2563eb;
+}
+
+/* =========================================
+   BOOKING STATUS COLORS
+========================================= */
+
+.status-badge {
+    display: inline-block;
+    padding: 8px 13px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.status-badge.confirmed {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.status-badge.cancelled {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.status-badge.pending {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+/* Action buttons */
+.action-buttons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.action-buttons .btn {
+    padding: 10px 15px;
+}
+
+/* =========================================
+   SEAT COLORS
+========================================= */
+
+.seat-layout {
+    padding: 24px;
+    background: #f1f5f9;
+    border: 1px solid #dbe4ef;
+    border-radius: 16px;
+}
+
+.seat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(55px, 75px));
+    gap: 16px;
+    justify-content: center;
+    padding: 25px 10px;
+}
+
+.seat {
+    min-height: 58px;
+    font-size: 18px !important;
+    font-weight: 800;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    transition: 0.2s;
+}
+
+/* AVAILABLE = GREEN */
+.seat.available {
+    background: #dcfce7 !important;
+    color: #166534 !important;
+    border-color: #22c55e !important;
+}
+
+.seat.available:hover {
+    background: #22c55e !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}
+
+/* SELECTED = BLUE */
+.seat.selected {
+    background: #2563eb !important;
+    color: white !important;
+    border-color: #1d4ed8 !important;
+    box-shadow: 0 0 0 4px #bfdbfe;
+}
+
+/* BOOKED = RED */
+.seat.booked,
+.seat:disabled {
+    background: #fecaca !important;
+    color: #991b1b !important;
+    border-color: #ef4444 !important;
+    cursor: not-allowed;
+    opacity: 1 !important;
+}
+
+/* Driver */
+.driver-box {
+    max-width: 350px;
+    margin: 10px auto 25px;
+    padding: 15px;
+    text-align: center;
+    background: #dbeafe;
+    color: #1e40af;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+/* Seat legend */
+.seat-legend {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.legend-box {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+    border-radius: 5px;
+    margin-right: 7px;
+    vertical-align: middle;
+}
+
+.legend-box.available {
+    background: #22c55e;
+}
+
+.legend-box.selected {
+    background: #2563eb;
+}
+
+.legend-box.booked {
+    background: #ef4444;
+}
+
+/* Messages */
+.message-box {
+    padding: 15px 20px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        font-size: 15px;
+    }
+
+    h1,
+    .page-header h1 {
+        font-size: 29px !important;
+    }
+
+    .stat-value {
+        font-size: 32px !important;
+    }
+
+    .card-body {
+        padding: 16px;
+    }
+
+    .seat-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+
+    .seat {
+        min-height: 48px;
+        font-size: 16px !important;
+    }
+
+    .table {
+        font-size: 14px;
+    }
+}
