@@ -1,4 +1,4 @@
-https://github.com/Bhavanaks717/Busg/blob/main/Screenshot%202026-12-01%20094233.png                                                                                                                                                                                                                                                 <<<<<<< HEAD
+                                                                                                                                                                                                                                               <<<<<<< HEAD
 # Bus Travel Booking Management System
 
 Starter project for a Java 21, Spring Boot, Maven, MySQL booking management mini-project.
